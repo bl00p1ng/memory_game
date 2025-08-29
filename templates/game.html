@@ -28,7 +28,7 @@
     <!-- Tablero de cartas 4x4 -->
     <div class="game-board" id="game-board">
         {% for card in game_state.cards %}
-        <div class="card {{ card.state }}" 
+        <div class="card {% if card.state != 'hidden' %}{{ card.state }}{% endif %}" 
              data-card-id="{{ card.id }}" 
              data-symbol="{{ card.symbol }}">
             <div class="card-inner">

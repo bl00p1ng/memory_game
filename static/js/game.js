@@ -190,11 +190,13 @@ class MemoryGameUI {
         gameState.cards.forEach(cardData => {
             const cardElement = document.querySelector(`[data-card-id="${cardData.id}"]`);
             if (cardElement) {
-                // Remueve todas las clases de estado
-                cardElement.classList.remove('hidden', 'flipped', 'matched');
+                // Remueve todas las clases de estado (excepto 'hidden' que es para UI)
+                cardElement.classList.remove('flipped', 'matched');
                 
-                // Añade la clase correspondiente al estado actual
-                cardElement.classList.add(cardData.state);
+                // Añade la clase correspondiente al estado actual (solo si no es 'hidden')
+                if (cardData.state !== 'hidden') {
+                    cardElement.classList.add(cardData.state);
+                }
             }
         });
         

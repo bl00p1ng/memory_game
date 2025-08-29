@@ -107,13 +107,17 @@ body {
 
 /* Tablero de cartas */
 .game-board {
-    display: grid;
+    display: grid !important;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
     padding: 2rem;
     background: rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     backdrop-filter: blur(10px);
+    min-height: 400px;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 /* Estilos de las cartas */
