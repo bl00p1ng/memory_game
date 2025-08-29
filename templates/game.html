@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Juego de Memoria - Jugar{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <!-- Panel de información del juego -->
+    <div class="game-info">
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-label">Intentos:</span>
+                <span class="stat-value" id="attempts-counter">{{ game_state.attempts }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Tiempo:</span>
+                <span class="stat-value" id="time-counter">{{ game_state.time }}s</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Pares:</span>
+                <span class="stat-value" id="matches-counter">{{ game_state.matches_found }}/8</span>
+            </div>
+        </div>
+        
+        <!-- Botón para nuevo juego -->
+        <button id="new-game-btn" class="btn btn-primary">Nuevo Juego</button>
+    </div>
+
+    <!-- Tablero de cartas 4x4 -->
+    <div class="game-board" id="game-board">
+        {% for card in game_state.cards %}
+        <div class="card {{ card.state }}" 
+             data-card-id="{{ card.id }}" 
+             data-symbol="{{ card.symbol }}">
+            <div class="card-inner">
+                <!-- Cara trasera de la carta -->
+                <div class="card-back">❓</div>
+                <!-- Cara frontal con el símbolo -->
+                <div class="card-front">{{ card.symbol }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Mensajes de estado -->
+    <div id="game-message" class="game-message hidden"></div>
+</div>
+
+<!-- Modal de victoria -->
+<div id="victory-modal" class="modal hidden">
+    <div class="modal-content">
+        <h2>🎉 ¡Felicitaciones!</h2>
+        <p>Has completado el juego de memoria</p>
+        <div class="victory-stats">
+            <p><strong>Intentos:</strong> <span id="final-attempts">0</span></p>
+            <p><strong>Tiempo:</strong> <span id="final-time">0</span>s</p>
+        </div>
+        
+        <!-- Formulario para guardar puntuación -->
+        <div class="save-score-form">
+            <h3>Guardar Puntuación</h3>
+            <input type="text" 
+                   id="player-name" 
+                   placeholder="Ingresa tu nombre" 
+                   maxlength="20">
+            <div class="modal-buttons">
+                <button id="save-score-btn" class="btn btn-success">Guardar</button>
+                <button id="skip-save-btn" class="btn btn-secondary">Saltar</button>
+            </div>
+        </div>
+        
+        <!-- Mensaje de resultado del guardado -->
+        <div id="save-result" class="save-result hidden"></div>
+    </div>
+</div>
+
+<!-- Overlay del modal -->
+<div id="modal-overlay" class="modal-overlay hidden"></div>
+
+<script>
+    // Pasa el estado inicial del juego a JavaScript
+    window.initialGameState = {{ game_state | tojson }};
+</script>
+{% endblock %}

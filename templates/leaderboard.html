@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Juego de Memoria - Puntuaciones{% endblock %}
+
+{% block content %}
+<div class="leaderboard-container">
+    <div class="leaderboard-header">
+        <h2>🏆 Mejores Puntuaciones</h2>
+        <p class="leaderboard-description">
+            Las puntuaciones se ordenan por menor número de intentos y luego por menor tiempo.
+        </p>
+    </div>
+
+    {% if scores %}
+    <div class="leaderboard-table-container">
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th class="rank-column">Posición</th>
+                    <th class="name-column">Jugador</th>
+                    <th class="attempts-column">Intentos</th>
+                    <th class="time-column">Tiempo</th>
+                    <th class="date-column">Fecha</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for score in scores %}
+                <tr class="leaderboard-row rank-{{ loop.index }}">
+                    <td class="rank-cell">
+                        {% if loop.index == 1 %}
+                            🥇
+                        {% elif loop.index == 2 %}
+                            🥈
+                        {% elif loop.index == 3 %}
+                            🥉
+                        {% else %}
+                            {{ loop.index }}
+                        {% endif %}
+                    </td>
+                    <td class="name-cell">{{ score.name }}</td>
+                    <td class="attempts-cell">{{ score.attempts }}</td>
+                    <td class="time-cell">{{ score.time }}s</td>
+                    <td class="date-cell">{{ score.date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-leaderboard">
+        <div class="empty-icon">🎯</div>
+        <h3>No hay puntuaciones aún</h3>
+        <p>¡Sé el primero en completar el juego y aparecer en el leaderboard!</p>
+        <a href="{{ url_for('game.index') }}" class="btn btn-primary">Jugar Ahora</a>
+    </div>
+    {% endif %}
+
+    <!-- Botones de acción -->
+    <div class="leaderboard-actions">
+        <a href="{{ url_for('game.index') }}" class="btn btn-primary">
+            🎮 Jugar Nuevo Juego
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Juego de Memoria{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navegación principal -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">🧠 Juego de Memoria</h1>
+            <div class="nav-links">
+                <a href="{{ url_for('game.index') }}" class="nav-link">Jugar</a>
+                <a href="{{ url_for('game.leaderboard') }}" class="nav-link">Puntuaciones</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Scripts JavaScript -->
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
