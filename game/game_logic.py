@@ -65,6 +65,9 @@ class MemoryGameManager:
             
             if not is_match:
                 response["hide_after_delay"] = True
+            
+            # Actualiza el estado después de verificar el match
+            response["game_state"] = self.current_game.to_dict()
         
         return response
     

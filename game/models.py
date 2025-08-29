@@ -145,6 +145,7 @@ class GameState:
                 return True
             else:
                 # Las cartas no coinciden, se incrementa el contador de intentos
+                # SOLO cuando no hay match, no cuando se voltea la primera carta
                 self.attempts += 1
                 return False
         

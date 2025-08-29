@@ -92,7 +92,7 @@ def save_score():
     """
     Endpoint para guardar una nueva puntuación en el leaderboard.
     
-    Estructura del JSON payload:
+    Expected JSON payload:
         {
             "name": "string",
             "attempts": int,
@@ -158,6 +158,11 @@ def get_game_state():
     try:
         game_state = game_manager.get_current_game_state()
         if game_state:
+            # Verifica manualmente si el juego debería estar completo
+            if game_state['matches_found'] >= 8 and not game_state['is_complete']:
+                game_manager.current_game.is_complete = True
+                game_state = game_manager.get_current_game_state()
+            
             return jsonify({"success": True, "game_state": game_state})
         else:
             return jsonify({"error": "No hay juego activo"}), 404

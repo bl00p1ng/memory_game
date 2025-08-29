@@ -135,6 +135,14 @@ class MemoryGameUI {
                     }, 1500);
                 } else if (result.is_match === true) {
                     this.showMessage('¡Excelente! Encontraste un par', 'success');
+                    // Verifica inmediatamente si el juego está completo después de un match exitoso
+                    setTimeout(() => {
+                        if (this.gameState.matches_found >= 8) {
+                            this.handleGameComplete();
+                        } else {
+                            this.hideMessage();
+                        }
+                    }, 1000);
                     this.isProcessing = false;
                 } else {
                     this.isProcessing = false;
@@ -200,9 +208,32 @@ class MemoryGameUI {
             }
         });
         
-        // Verifica si el juego está completo
-        if (gameState.is_complete) {
-            this.handleGameComplete();
+        // Verifica si el juego está completo (8 pares = juego terminado)
+        if (gameState.matches_found >= 8 || gameState.is_complete) {
+            // Pequeño delay para asegurar que las animaciones se completen
+            setTimeout(() => {
+                this.handleGameComplete();
+            }, 500);
+        }
+    }
+    
+    /**
+     * Fuerza la finalización del juego cuando se detecta que debería estar completo.
+     */
+    async forceGameComplete() {
+        try {
+            const response = await fetch('/game-state');
+            const result = await response.json();
+            
+            if (result.success && result.game_state.is_complete) {
+                this.handleGameComplete();
+            }
+        } catch (error) {
+            console.error('Error al verificar estado del juego:', error);
+            // Si hay 8 pares, fuerza la finalización
+            if (this.gameState.matches_found >= 8) {
+                this.handleGameComplete();
+            }
         }
     }
     
